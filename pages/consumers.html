@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumers | AgroConnect - Agricultural Value Chain</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(121, 85, 72, 0.9), rgba(121, 85, 72, 0.8)), 
+                        url('../assets/images/consumer.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            margin-bottom: 60px;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .page-section {
+            margin-bottom: 80px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .content-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .content-card i {
+            font-size: 3rem;
+            color: #795548;
+            margin-bottom: 20px;
+        }
+        
+        .content-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+        
+        .consumer-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .consumer-card {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-left: 5px solid #795548;
+        }
+        
+        .consumer-card h4 {
+            color: #795548;
+            margin-bottom: 15px;
+        }
+        
+        .purchase-factors {
+            background-color: var(--light-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            margin-top: 40px;
+        }
+        
+        .purchase-factors h3 {
+            color: #795548;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .trends-section {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-top: 40px;
+        }
+        
+        .trends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .trend-card {
+            background-color: var(--light-bg);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .trend-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .trend-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .cta-section {
+            background-color: var(--light-bg);
+            padding: 60px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-secondary {
+            background-color: #795548;
+            color: white;
+            padding: 12px 28px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5d4037;
+            transform: translateY(-2px);
+        }
+        
+        .food-journey {
+            counter-reset: journey-counter;
+            margin: 40px 0;
+        }
+        
+        .journey-step {
+            background-color: var(--white);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            padding-left: 80px;
+        }
+        
+        .journey-step:before {
+            counter-increment: journey-counter;
+            content: counter(journey-counter);
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background-color: #795548;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .retail-channels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .channel-card {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .channel-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .channel-card i {
+            font-size: 2.5rem;
+            color: #795548;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 70px 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-buttons a {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .journey-step {
+                padding-left: 70px;
+            }
+            
+            .journey-step:before {
+                left: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-seedling"></i>
+                <span>AgroConnect</span>
+            </a>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="farmers.html"><i class="fas fa-tractor"></i> Farmers</a></li>
+                <li><a href="traders.html"><i class="fas fa-exchange-alt"></i> Traders</a></li>
+                <li><a href="processing.html"><i class="fas fa-industry"></i> Processing</a></li>
+                <li><a href="consumers.html" class="active"><i class="fas fa-shopping-cart"></i> Consumers</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Consumers: The Final Destination</h1>
+            <p>Understanding how processed and raw agricultural products reach consumers and influence food systems</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Introduction Section -->
+        <section class="page-section">
+            <h2>Role in the Value Chain</h2>
+            <p>Consumers represent the final stage of the agricultural value chain, where all previous efforts culminate in meeting human nutritional needs and preferences. Consumer demand drives production decisions, influences processing methods, and shapes market trends throughout the entire agricultural system.</p>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Final Consumption</h3>
+                    <p>The endpoint of the value chain where agricultural products fulfill nutritional needs and contribute to health and well-being.</p>
+                </div>
+                
+                <div class="content-card">
+                    <i class="fas fa-comments-dollar"></i>
+                    <h3>Demand Drivers</h3>
+                    <p>Consumer preferences, purchasing power, and dietary choices shape production, processing, and marketing strategies throughout the chain.</p>
+                </div>
+                
+                <div class="content-card">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Market Feedback</h3>
+                    <p>Consumers provide essential feedback through purchasing decisions, influencing product development and quality standards.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Consumer Types -->
+        <section class="page-section">
+            <h2>Types of Agricultural Consumers</h2>
+            <p>Agricultural products reach consumers through various channels and serve different consumption purposes, from direct household use to institutional consumption.</p>
+            
+            <div class="consumer-types">
+                <div class="consumer-card">
+                    <h4>Household Consumers</h4>
+                    <p>Individuals and families purchasing food for home consumption through retail outlets, markets, or direct from producers.</p>
+                    <ul>
+                        <li>Regular grocery shoppers</li>
+                        <li>Farmers' market patrons</li>
+                        <li>Online food buyers</li>
+                    </ul>
+                </div>
+                
+                <div class="consumer-card">
+                    <h4>Institutional Consumers</h4>
+                    <p>Organizations that purchase food in bulk for preparation and service to groups of people.</p>
+                    <ul>
+                        <li>Restaurants & hotels</li>
+                        <li>Schools & universities</li>
+                        <li>Hospitals & care facilities</li>
+                    </ul>
+                </div>
+                
+                <div class="consumer-card">
+                    <h4>Industrial Consumers</h4>
+                    <p>Businesses that use agricultural products as inputs for further manufacturing or processing.</p>
+                    <ul>
+                        <li>Food manufacturers</li>
+                        <li>Pharmaceutical companies</li>
+                        <li>Biofuel producers</li>
+                    </ul>
+                </div>
+                
+                <div class="consumer-card">
+                    <h4>Export Consumers</h4>
+                    <p>International markets and consumers in other countries who purchase agricultural products through global trade networks.</p>
+                    <ul>
+                        <li>International retailers</li>
+                        <li>Foreign food processors</li>
+                        <li>Overseas consumers</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Food Journey -->
+        <section class="page-section">
+            <h2>The Food Journey to Consumers</h2>
+            <p>Understanding how food travels from production to consumption helps appreciate the complexity of modern food systems and the role of various intermediaries.</p>
+            
+            <div class="food-journey">
+                <div class="journey-step">
+                    <h3>Production Phase</h3>
+                    <p>Farmers cultivate crops and raise livestock using various agricultural practices. This phase includes planting, nurturing, and harvesting agricultural products, with considerations for seasonality, climate, and resource availability.</p>
+                </div>
+                
+                <div class="journey-step">
+                    <h3>Collection & Aggregation</h3>
+                    <p>Traders and aggregators collect products from multiple farmers, sort them by quality, and prepare them for transport to markets or processing facilities. This stage often involves initial cleaning and basic grading.</p>
+                </div>
+                
+                <div class="journey-step">
+                    <h3>Processing & Value Addition</h3>
+                    <p>Processors transform raw agricultural products into consumer-ready goods through various methods like milling, canning, freezing, or packaging. This stage adds convenience, extends shelf life, and creates new product forms.</p>
+                </div>
+                
+                <div class="journey-step">
+                    <h3>Distribution & Logistics</h3>
+                    <p>Products move through distribution networks including wholesalers, distributors, and logistics providers who manage transportation, storage, and inventory to ensure products reach retail points efficiently.</p>
+                </div>
+                
+                <div class="journey-step">
+                    <h3>Retail & Point of Sale</h3>
+                    <p>Retailers make products available to consumers through various channels including supermarkets, specialty stores, farmers' markets, and online platforms. This stage includes merchandising, pricing, and consumer information.</p>
+                </div>
+                
+                <div class="journey-step">
+                    <h3>Consumer Purchase & Consumption</h3>
+                    <p>Consumers select, purchase, and consume agricultural products based on preferences, needs, and available information. This final stage completes the value chain and generates feedback for all upstream actors.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Retail Channels -->
+        <section class="page-section">
+            <h2>Retail Channels for Agricultural Products</h2>
+            <p>Consumers access agricultural products through diverse retail channels that offer different combinations of convenience, price, quality, and shopping experience.</p>
+            
+            <div class="retail-channels">
+                <div class="channel-card">
+                    <i class="fas fa-store"></i>
+                    <h4>Supermarkets</h4>
+                    <p>Large retail stores offering wide product variety, consistent quality, and convenient one-stop shopping experiences.</p>
+                </div>
+                
+                <div class="channel-card">
+                    <i class="fas fa-shopping-basket"></i>
+                    <h4>Traditional Markets</h4>
+                    <p>Open-air markets and small shops offering fresh produce, often with direct farmer-to-consumer interactions and negotiable prices.</p>
+                </div>
+                
+                <div class="channel-card">
+                    <i class="fas fa-truck"></i>
+                    <h4>Specialty Stores</h4>
+                    <p>Focused retailers offering specific product categories like organic foods, ethnic ingredients, or gourmet products with specialized expertise.</p>
+                </div>
+                
+                <div class="channel-card">
+                    <i class="fas fa-laptop"></i>
+                    <h4>Online Platforms</h4>
+                    <p>E-commerce websites and apps offering home delivery, subscription services, and access to products beyond local availability.</p>
+                </div>
+                
+                <div class="channel-card">
+                    <i class="fas fa-seedling"></i>
+                    <h4>Farmers' Markets</h4>
+                    <p>Direct sales from producers to consumers, emphasizing freshness, local production, and community connections.</p>
+                </div>
+                
+                <div class="channel-card">
+                    <i class="fas fa-box"></i>
+                    <h4>Subscription Services</h4>
+                    <p>Regular delivery of curated food boxes, meal kits, or specialty products based on consumer preferences and dietary requirements.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Purchase Decision Factors -->
+        <section class="page-section">
+            <h2>Consumer Purchase Decision Factors</h2>
+            <p>Multiple factors influence consumer choices when purchasing agricultural products, with varying importance across different consumer segments and product categories.</p>
+            
+            <div class="purchase-factors">
+                <h3>Key Factors Influencing Food Choices</h3>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <h3>Price & Value</h3>
+                        <p>Affordability, perceived value for money, and budget considerations that influence purchasing decisions across income levels.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <i class="fas fa-heart"></i>
+                        <h3>Quality & Freshness</h3>
+                        <p>Product characteristics including appearance, texture, taste, and perceived freshness that signal quality to consumers.</p>
+                    </div>
+                    
+                    <div class="content-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Safety & Health</h3>
+                        <p>Food safety concerns, nutritional content, health claims, and dietary considerations that guide consumer choices.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-grid" style="margin-top: 40px;">
+                <div class="content-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Sustainability</h3>
+                    <p>Environmental impact, ethical production methods, and social responsibility considerations increasingly influencing purchases.</p>
+                </div>
+                
+                <div class="content-card">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>Convenience</h3>
+                    <p>Ease of preparation, packaging, storage, and availability that fit modern lifestyles and time constraints.</p>
+                </div>
+                
+                <div class="content-card">
+                    <i class="fas fa-tags"></i>
+                    <h3>Brand & Trust</h3>
+                    <p>Brand reputation, certifications, labels, and trust in producers or retailers that reduce perceived risk.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Consumer Trends -->
+        <section class="page-section">
+            <h2>Emerging Consumer Trends</h2>
+            <p>Changing consumer preferences and behaviors are reshaping agricultural value chains and creating new opportunities and challenges for all stakeholders.</p>
+            
+            <div class="trends-section">
+                <h3>Current Trends Influencing Agriculture</h3>
+                <div class="trends-grid">
+                    <div class="trend-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h4>Health & Wellness</h4>
+                        <p>Growing demand for functional foods, superfoods, and products supporting specific health goals.</p>
+                    </div>
+                    
+                    <div class="trend-card">
+                        <i class="fas fa-globe"></i>
+                        <h4>Sustainability Focus</h4>
+                        <p>Increased preference for organic, locally-sourced, and environmentally-friendly products.</p>
+                    </div>
+                    
+                    <div class="trend-card">
+                        <i class="fas fa-user-check"></i>
+                        <h4>Transparency Demand</h4>
+                        <p>Consumers seeking information about product origins, production methods, and supply chain ethics.</p>
+                    </div>
+                    
+                    <div class="trend-card">
+                        <i class="fas fa-robot"></i>
+                        <h4>Digital Integration</h4>
+                        <p>Online shopping, food apps, and smart kitchen technologies changing how consumers access and use food.</p>
+                    </div>
+                    
+                    <div class="trend-card">
+                        <i class="fas fa-pepper-hot"></i>
+                        <h4>Experience Seeking</h4>
+                        <p>Interest in novel flavors, ethnic cuisines, and food experiences beyond basic nutrition.</p>
+                    </div>
+                    
+                    <div class="trend-card">
+                        <i class="fas fa-recycle"></i>
+                        <h4>Waste Reduction</h4>
+                        <p>Growing awareness and action against food waste through better planning, storage, and use of leftovers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Food Safety & Quality -->
+        <section class="page-section">
+            <h2>Food Safety & Quality Considerations</h2>
+            <p>Consumers increasingly prioritize food safety and quality, driving improvements throughout the agricultural value chain and influencing regulatory frameworks.</p>
+            
+            <div class="consumer-types">
+                <div class="consumer-card">
+                    <h4>Safety Standards</h4>
+                    <p>Regulations and certifications ensuring products are free from contaminants, pathogens, and harmful substances.</p>
+                    <ul>
+                        <li>Maximum residue limits</li>
+                        <li>Microbiological standards</li>
+                        <li>Allergen controls</li>
+                    </ul>
+                </div>
+                
+                <div class="consumer-card">
+                    <h4>Quality Attributes</h4>
+                    <p>Characteristics that define product excellence and consumer satisfaction beyond basic safety requirements.</p>
+                    <ul>
+                        <li>Freshness indicators</li>
+                        <li>Nutritional labeling</li>
+                        <li>Sensory qualities</li>
+                    </ul>
+                </div>
+                
+                <div class="consumer-card">
+                    <h4>Traceability Systems</h4>
+                    <p>Technologies and processes that track products from farm to table, enhancing transparency and accountability.</p>
+                    <ul>
+                        <li>Blockchain applications</li>
+                        <li>QR code tracking</li>
+                        <li>Certification schemes</li>
+                    </ul>
+                </div>
+                
+                <div class="consumer-card">
+                    <h4>Consumer Education</h4>
+                    <p>Information and resources helping consumers make informed choices and handle food safely at home.</p>
+                    <ul>
+                        <li>Label reading skills</li>
+                        <li>Storage guidelines</li>
+                        <li>Preparation best practices</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <h2>Complete the Value Chain Journey</h2>
+            <p>You've explored all key stakeholders in the agricultural value chain. Connect with us to learn more or provide feedback on this educational resource.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn">Contact Us →</a>
+                <a href="processing.html" class="btn-secondary">← Back to Processing</a>
+                <a href="../index.html" class="btn-secondary">Back to Home</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-seedling"></i> AgroConnect</h3>
+                    <p>An educational platform showcasing the agricultural value chain and connecting stakeholders from farm to table.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="farmers.html">Farmers</a></li>
+                        <li><a href="traders.html">Traders</a></li>
+                        <li><a href="processing.html">Processing</a></li>
+                        <li><a href="consumers.html">Consumers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Agriculture Street, Farm City</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 8900</li>
+                        <li><i class="fas fa-envelope"></i> info@agroconnect.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 AgroConnect. All rights reserved. | Designed for Educational Purposes</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

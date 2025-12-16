@@ -1,0 +1,25 @@
+agroconnect/
+│
+├── index.html
+├── styles.css
+├── script.js
+│
+├── pages/
+│   ├── farmers.html
+│   ├── traders.html
+│   ├── processing.html
+│   ├── consumers.html
+│   └── contact.html
+│
+└── assets/
+    ├── images/
+    │   ├── farm-bg.jpg
+    │   ├── farmer.jpg
+    │   ├── trader.jpg
+    │   ├── processing.jpg
+    │   ├── consumer.jpg
+    │   ├── logo.png
+    │   └── value-chain.png
+    │
+    └── icons/
+        └── (various icon files)
